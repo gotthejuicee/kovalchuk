@@ -61,8 +61,13 @@ html.light .modal {
 
 html.light .hero__noise { opacity: 0.15; }
 
-html.light .about__photo svg rect:first-child,
-html.light .hero { background: var(--bg); }
+html.light .about__photo svg rect:first-child { background: var(--bg); }
+html.light .hero {
+  background:
+    radial-gradient(55% 48% at 80% 36%, rgba(154,110,46,0.10) 0%, transparent 68%),
+    radial-gradient(45% 45% at 6% 94%, rgba(154,110,46,0.06) 0%, transparent 70%),
+    var(--bg);
+}
 
 html.light .marquee { background: var(--bg2); }
 
@@ -385,6 +390,9 @@ html.light .theme-toggle__icon--light { transform: translateY(0);     opacity: 1
   padding: 7rem clamp(1.5rem, 5vw, 5rem) clamp(3rem, 6vw, 5rem);
   position: relative;
   overflow: hidden;
+  background:
+    radial-gradient(55% 48% at 80% 36%, rgba(201,169,110,0.10) 0%, transparent 68%),
+    radial-gradient(45% 45% at 6% 94%, rgba(201,169,110,0.06) 0%, transparent 70%);
 }
 
 .hero__noise {
@@ -940,7 +948,11 @@ html.light .hero__featured-info {
 }
 
 /* ── CONTACT ─────────────────────────────────────────────── */
-.contact { background: var(--bg); }
+.contact {
+  background:
+    radial-gradient(42% 55% at 88% 22%, rgba(201,169,110,0.05) 0%, transparent 72%),
+    var(--bg);
+}
 .contact__inner {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
