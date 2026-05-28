@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Богдан Ковальчук — Графічний дизайнер</title>
+  <meta name="description" content="Портфоліо графічного дизайнера Богдана Ковальчука — брендинг, UI/UX, ілюстрація, поліграфія. Одеса, Україна." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Manrope:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <meta property="og:title" content="Богдан Ковальчук — Графічний дизайнер" />
+  <meta property="og:description" content="Портфоліо графічного дизайнера Богдана Ковальчука — брендинг, UI/UX, ілюстрація, поліграфія. Одеса, Україна." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Богдан Ковальчук — Графічний дизайнер" />
+  <meta name="twitter:description" content="Портфоліо графічного дизайнера — брендинг, UI/UX, ілюстрація, поліграфія." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div class="preloader__inner">
+    <div class="preloader__logo">Б·К</div>
+    <div class="preloader__bar"><div class="preloader__fill" id="preloaderFill"></div></div>
+    <div class="preloader__text mono" id="preloaderText">Завантаження...</div>
+  </div>
+</div>
+
+<!-- PARTICLE CANVAS -->
+<canvas class="hero-canvas" id="heroCanvas"></canvas>
+<canvas class="trail-canvas" id="trailCanvas"></canvas>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav" id="nav">
+  <div class="nav__logo">
+    <span class="nav__logo-name">Б·К</span>
+    <span class="nav__logo-title">Дизайнер</span>
+  </div>
+  <ul class="nav__links">
+    <li><a href="#about" class="nav__link">Про мене</a></li>
+    <li><a href="#works" class="nav__link">Роботи</a></li>
+    <li><a href="#services" class="nav__link">Послуги</a></li>
+    <li><a href="#contact" class="nav__link">Контакт</a></li>
+  </ul>
+  <div class="nav__right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Перемкнути тему">
+      <span class="theme-toggle__icon theme-toggle__icon--dark">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+      </span>
+      <span class="theme-toggle__icon theme-toggle__icon--light">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </span>
+    </button>
+    <button class="nav__burger" id="burger" aria-label="Меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- NAV PREVIEW POPUP -->
+<div class="nav-preview" id="navPreview">
+  <div class="nav-preview__inner" id="navPreviewInner"></div>
+</div>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#about" class="mobile-link">Про мене</a></li>
+    <li><a href="#works" class="mobile-link">Роботи</a></li>
+    <li><a href="#services" class="mobile-link">Послуги</a></li>
+    <li><a href="#contact" class="mobile-link">Контакт</a></li>
+  </ul>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="home">
+  <div class="hero__noise"></div>
+  <div class="hero__grid">
+    <div class="hero__line hero__line--h1"></div>
+    <div class="hero__line hero__line--h2"></div>
+    <div class="hero__line hero__line--v1"></div>
+    <div class="hero__line hero__line--v2"></div>
+  </div>
+
+  <div class="hero__inner">
+    <!-- LEFT -->
+    <div class="hero__left">
+      <div class="hero__tag animate-up" style="--d:0.1s">
+        <span class="dot"></span> Вільний з <span id="availMonth">червня</span> 2026
+      </div>
+      <h1 class="hero__title animate-up" style="--d:0.25s">
+        <span class="hero__title-line" id="scramble1">Богдан</span>
+        <span class="hero__title-line italic" id="scramble2">Ковальчук</span>
+      </h1>
+      <p class="hero__sub animate-up" style="--d:0.4s">
+        Графічний дизайнер · Брендинг · UI/UX · Ілюстрація
+      </p>
+      <div class="hero__cta animate-up" style="--d:0.55s">
+        <a href="#works" class="btn btn--primary" data-magnetic>Переглянути роботи</a>
+        <a href="#contact" class="btn btn--ghost" data-magnetic>Написати мені</a>
+      </div>
+      <div class="hero__stats animate-up" style="--d:0.7s">
+        <div class="hero__stat">
+          <span class="hero__stat-num" data-target="47">0</span>
+          <span class="hero__stat-label">Проєктів</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-num" data-target="3">0</span>
+          <span class="hero__stat-label">Роки досвіду</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-num" data-target="28">0</span>
+          <span class="hero__stat-label">Клієнтів</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT — skill visual + typewriter -->
+    <div class="hero__right animate-up" style="--d:0.45s">
+
+      <!-- Typewriter role line -->
+      <div class="hero__typewriter">
+        <span class="mono hero__tw-prefix">_спеціалізація:</span>
+        <span class="hero__tw-text" id="twText"></span><span class="hero__tw-cursor">|</span>
+      </div>
+
+      <!-- Skill Ring Visual -->
+      <div class="hero__ring-wrap">
+        <svg class="hero__ring-svg" viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg" id="skillRing">
+          <!-- outer deco ring -->
+          <circle cx="190" cy="190" r="175" fill="none" stroke="var(--border-s)" stroke-width="1"/>
+          <circle cx="190" cy="190" r="155" fill="none" stroke="var(--border-s)" stroke-width="0.5"/>
+
+          <!-- skill arcs — drawn by JS -->
+          <g id="skillArcs"></g>
+
+          <!-- center -->
+          <circle cx="190" cy="190" r="72" fill="var(--bg3)" stroke="var(--border)" stroke-width="1"/>
+          <text x="190" y="183" text-anchor="middle" font-family="Cormorant Garamond,serif"
+                font-size="26" font-weight="300" fill="var(--gold)" id="ringCenterNum">47</text>
+          <text x="190" y="200" text-anchor="middle" font-family="monospace"
+                font-size="8" fill="var(--text-s)" letter-spacing="2" id="ringCenterLabel">ПРОЄКТІВ</text>
+
+          <!-- rotating dotted orbit -->
+          <circle cx="190" cy="190" r="135" fill="none"
+                  stroke="var(--gold)" stroke-width="0.5" stroke-dasharray="4 8"
+                  opacity="0.25" style="animation:orbitSpin 18s linear infinite;transform-origin:190px 190px"/>
+
+          <!-- skill labels — injected by JS -->
+          <g id="skillLabels"></g>
+
+          <!-- tick marks -->
+          <g id="tickMarks"></g>
+        </svg>
+
+        <!-- legend -->
+        <div class="hero__ring-legend" id="ringLegend"></div>
+      </div>
+
+      <!-- bottom bar: tools -->
+      <div class="hero__tools">
+        <span class="mono hero__tools-label">Інструменти:</span>
+        <div class="hero__tools-list">
+          <span class="hero__tool" style="--td:0s">Figma</span>
+          <span class="hero__tool" style="--td:.1s">Illustrator</span>
+          <span class="hero__tool" style="--td:.2s">Photoshop</span>
+          <span class="hero__tool" style="--td:.3s">InDesign</span>
+          <span class="hero__tool" style="--td:.4s">Procreate</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="hero__scroll animate-up" style="--d:0.9s">
+    <span>Гортати</span>
+    <div class="hero__scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══ TIMELINE ═══ -->
+<section class="timeline-sec section" id="timeline">
+  <div class="container">
+    <div class="timeline-sec__inner">
+      <div>
+        <div class="section-label reveal">— Шлях</div>
+        <h2 class="section-title reveal" data-split>Освіта<br/><em>&amp; досвід</em></h2>
+        <p class="timeline-sec__sub reveal">Кожен крок зробив мене тим дизайнером,<br/>яким я є зараз.</p>
+      </div>
+      <div class="timeline" id="timeline">
+
+        <div class="tl-item reveal" data-side="right">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <span class="tl-date mono">2026</span>
+            <span class="tl-tag tl-tag--edu">Освіта</span>
+            <h3 class="tl-title">Дипломна робота</h3>
+            <p class="tl-desc">Захист дипломного проєкту «Інтерактивне веб-портфоліо графічного дизайнера». Одеський коледж дизайну та мистецтв.</p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal" data-side="left">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <span class="tl-date mono">2025</span>
+            <span class="tl-tag tl-tag--work">Робота</span>
+            <h3 class="tl-title">Freelance Designer</h3>
+            <p class="tl-desc">Самостійна фрилансова практика. Розробив 15+ проєктів для клієнтів з України та ЄС: брендинг, UI/UX, поліграфія.</p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal" data-side="right">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <span class="tl-date mono">2024</span>
+            <span class="tl-tag tl-tag--work">Стажування</span>
+            <h3 class="tl-title">Studio Brama — Junior Designer</h3>
+            <p class="tl-desc">6-місячне стажування в одеській дизайн-студії. Брендинг для локального бізнесу, дизайн соцмереж, підготовка макетів до друку.</p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal" data-side="left">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <span class="tl-date mono">2023</span>
+            <span class="tl-tag tl-tag--award">Нагорода</span>
+            <h3 class="tl-title">Переможець Ukrainian Design Week</h3>
+            <p class="tl-desc">1 місце у категорії «Студентський дизайн» за серію ілюстрацій «Ліс у місяці». Виставка у Києві та Одесі.</p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal" data-side="right">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <span class="tl-date mono">2022</span>
+            <span class="tl-tag tl-tag--edu">Освіта</span>
+            <h3 class="tl-title">Вступ до коледжу</h3>
+            <p class="tl-desc">Початок навчання на спеціальності «Графічний дизайн» в Одеському коледжі дизайну та мистецтв. Перші проєкти, перші нагороди.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee">
+  <div class="marquee__track">
+    <span>Брендинг</span><span class="sep">✦</span>
+    <span>Логотип</span><span class="sep">✦</span>
+    <span>UI/UX Design</span><span class="sep">✦</span>
+    <span>Ілюстрація</span><span class="sep">✦</span>
+    <span>Поліграфія</span><span class="sep">✦</span>
+    <span>Айдентика</span><span class="sep">✦</span>
+    <span>Figma</span><span class="sep">✦</span>
+    <span>Adobe CC</span><span class="sep">✦</span>
+    <span>Брендинг</span><span class="sep">✦</span>
+    <span>Логотип</span><span class="sep">✦</span>
+    <span>UI/UX Design</span><span class="sep">✦</span>
+    <span>Ілюстрація</span><span class="sep">✦</span>
+    <span>Поліграфія</span><span class="sep">✦</span>
+    <span>Айдентика</span><span class="sep">✦</span>
+    <span>Figma</span><span class="sep">✦</span>
+    <span>Adobe CC</span><span class="sep">✦</span>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="about section" id="about">
+  <div class="container">
+    <div class="about__inner">
+      <div class="about__photo-wrap reveal">
+        <div class="about__photo">
+          <svg viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="500" fill="#1a1a2e"/>
+            <circle cx="200" cy="160" r="90" fill="#c9a96e" opacity="0.15"/>
+            <ellipse cx="200" cy="380" rx="140" ry="100" fill="#c9a96e" opacity="0.08"/>
+            <circle cx="200" cy="155" r="70" fill="#c9a96e" opacity="0.15"/>
+            <circle cx="200" cy="155" r="55" fill="#c9a96e" opacity="0.22"/>
+            <!-- short hair male -->
+            <ellipse cx="200" cy="108" rx="52" ry="38" fill="#1a0e00"/>
+            <rect x="148" y="108" width="104" height="30" fill="#1a0e00"/>
+            <!-- face -->
+            <ellipse cx="200" cy="158" rx="44" ry="50" fill="#d4956a"/>
+            <!-- eyes -->
+            <ellipse cx="184" cy="146" rx="5.5" ry="6.5" fill="#1a0e00"/>
+            <ellipse cx="216" cy="146" rx="5.5" ry="6.5" fill="#1a0e00"/>
+            <circle cx="186" cy="144" r="1.8" fill="white"/>
+            <circle cx="218" cy="144" r="1.8" fill="white"/>
+            <!-- eyebrows -->
+            <path d="M177 137 Q184 133 191 137" fill="none" stroke="#1a0e00" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M209 137 Q216 133 223 137" fill="none" stroke="#1a0e00" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- nose -->
+            <path d="M200 154 Q196 163 200 166 Q204 163 200 154" fill="none" stroke="#b8703a" stroke-width="1.3"/>
+            <!-- mouth -->
+            <path d="M191 176 Q200 182 209 176" fill="none" stroke="#b8703a" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- ear -->
+            <ellipse cx="156" cy="160" rx="8" ry="12" fill="#c4845a"/>
+            <ellipse cx="244" cy="160" rx="8" ry="12" fill="#c4845a"/>
+            <!-- body / shirt -->
+            <path d="M120 500 Q148 295 200 282 Q252 295 280 500Z" fill="#2c3e6b" opacity="0.8"/>
+            <!-- shirt collar -->
+            <path d="M183 282 L200 310 L217 282" fill="none" stroke="#c9a96e" stroke-width="1" opacity="0.5"/>
+            <!-- decorative -->
+            <circle cx="55" cy="55" r="28" fill="none" stroke="#c9a96e" stroke-width="0.5" opacity="0.35"/>
+            <circle cx="55" cy="55" r="18" fill="none" stroke="#c9a96e" stroke-width="0.3" opacity="0.25"/>
+            <text x="18" y="462" font-family="serif" font-size="10" fill="#c9a96e" opacity="0.45" transform="rotate(-90 18 462)">GRAPHIC DESIGNER · 2026</text>
+            <rect x="332" y="18" width="1" height="464" fill="#c9a96e" opacity="0.12"/>
+            <rect x="342" y="18" width="1" height="464" fill="#c9a96e" opacity="0.06"/>
+          </svg>
+        </div>
+        <div class="about__photo-label">
+          <span class="mono">Одеса, Україна · 2026</span>
+        </div>
+      </div>
+
+      <div class="about__text">
+        <div class="section-label reveal">— Про мене</div>
+        <h2 class="section-title reveal" data-split>
+          Творю образи,<br /><em>що залишаються</em>
+        </h2>
+        <p class="about__desc reveal">
+          Я — графічний дизайнер із Одеси, що спеціалізується на побудові
+          цілісних брендів, розробці UI/UX-інтерфейсів та авторській ілюстрації.
+          Мій підхід — на перетині аналітики та інтуїції: кожен проєкт починається
+          з дослідження, а завершується рішенням, що працює.
+        </p>
+        <p class="about__desc reveal">
+          Закінчую 4 курс спеціальності «Графічний дизайн» Одеського коледжу
+          дизайну та мистецтв. Маю досвід роботи в агентстві та фрилансі.
+        </p>
+
+        <div class="about__skills reveal">
+          <div class="skill-group">
+            <h4>Інструменти</h4>
+            <div class="skill-tags">
+              <span class="tag">Figma</span>
+              <span class="tag">Adobe Illustrator</span>
+              <span class="tag">Photoshop</span>
+              <span class="tag">InDesign</span>
+              <span class="tag">After Effects</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Напрямки</h4>
+            <div class="skill-tags">
+              <span class="tag">Брендинг</span>
+              <span class="tag">UI/UX</span>
+              <span class="tag">Поліграфія</span>
+              <span class="tag">Ілюстрація</span>
+              <span class="tag">Motion</span>
+            </div>
+          </div>
+        </div>
+        <a href="#contact" class="btn btn--outline reveal">Обговорити проєкт</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WORKS ═══ -->
+<section class="works section" id="works">
+  <div class="container">
+    <div class="works__header">
+      <div class="section-label reveal">— Портфоліо</div>
+      <h2 class="section-title reveal" data-split>Вибрані роботи</h2>
+      <div class="filter-bar reveal">
+        <button class="filter-btn active" data-filter="all">Всі роботи</button>
+        <button class="filter-btn" data-filter="branding">Брендинг</button>
+        <button class="filter-btn" data-filter="ui">UI/UX</button>
+        <button class="filter-btn" data-filter="illustration">Ілюстрація</button>
+        <button class="filter-btn" data-filter="print">Поліграфія</button>
+      </div>
+    </div>
+
+    <div class="works__grid" id="worksGrid">
+
+      <!-- 0: branding -->
+      <article class="work-card" data-tilt data-category="branding" data-index="0">
+        <div class="work-card__img">
+          <svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="380" fill="#0f0e1a"/>
+            <circle cx="300" cy="190" r="130" fill="none" stroke="#c9a96e" stroke-width="0.8" opacity="0.5"/>
+            <circle cx="300" cy="190" r="88"  fill="none" stroke="#c9a96e" stroke-width="0.5" opacity="0.3"/>
+            <circle cx="300" cy="135" r="38" fill="#c9a96e" opacity="0.15"/>
+            <circle cx="316" cy="127" r="30" fill="#0f0e1a"/>
+            <text x="300" y="208" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="300" fill="#c9a96e" letter-spacing="10">LUNA</text>
+            <text x="300" y="228" text-anchor="middle" font-family="monospace" font-size="8" fill="#c9a96e" opacity="0.55" letter-spacing="5">COFFEE ROASTERS</text>
+            <line x1="210" y1="242" x2="390" y2="242" stroke="#c9a96e" stroke-width="0.5" opacity="0.3"/>
+            <circle cx="300" cy="60"  r="3.5" fill="#c9a96e"/>
+            <circle cx="300" cy="318" r="3.5" fill="#c9a96e"/>
+            <circle cx="170" cy="190" r="3.5" fill="#c9a96e"/>
+            <circle cx="430" cy="190" r="3.5" fill="#c9a96e"/>
+            <line x1="20" y1="20" x2="55" y2="20" stroke="#c9a96e" stroke-width="0.5" opacity="0.25"/>
+            <line x1="20" y1="20" x2="20" y2="55" stroke="#c9a96e" stroke-width="0.5" opacity="0.25"/>
+            <line x1="580" y1="20" x2="545" y2="20" stroke="#c9a96e" stroke-width="0.5" opacity="0.25"/>
+            <line x1="580" y1="20" x2="580" y2="55" stroke="#c9a96e" stroke-width="0.5" opacity="0.25"/>
+          </svg>
+        </div>
+        <div class="work-card__info">
+          <span class="work-card__cat">Брендинг</span>
+          <h3 class="work-card__title">Luna Coffee Roasters</h3>
+          <p class="work-card__desc">Повна айдентика кав'ярні-обсмажувальні: логотип, фірмовий стиль, упаковка.</p>
+          <button class="work-card__btn" onclick="openModal(0)">Детальніше →</button>
+        </div>
+      </article>
+
+      <!-- 1: ui -->
+      <article class="work-card" data-tilt data-category="ui" data-index="1">
+        <div class="work-card__img">
+          <svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="380" fill="#f8f9ff"/>
+            <rect x="55" y="30" width="490" height="300" rx="12" fill="white" stroke="#e8eaf6" stroke-width="1"/>
+            <rect x="55" y="30" width="490" height="46" rx="12" fill="#5c6bc0"/>
+            <rect x="55" y="64" width="490" height="12" fill="#5c6bc0"/>
+            <circle cx="84"  cy="53" r="6" fill="white" opacity="0.3"/>
+            <circle cx="106" cy="53" r="6" fill="white" opacity="0.3"/>
+            <circle cx="128" cy="53" r="6" fill="white" opacity="0.3"/>
+            <text x="300" y="58" text-anchor="middle" font-family="sans-serif" font-size="10" fill="white" opacity="0.8">MedApp — Здоров'я</text>
+            <rect x="75"  y="98"  width="210" height="115" rx="8" fill="#f3f4ff"/>
+            <rect x="75"  y="98"  width="210" height="32" rx="8" fill="#e8eaff"/>
+            <text x="180" y="119" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#5c6bc0">Мої лікарі</text>
+            <circle cx="112" cy="162" r="19" fill="#5c6bc0" opacity="0.18"/>
+            <circle cx="162" cy="162" r="19" fill="#26a69a" opacity="0.18"/>
+            <circle cx="212" cy="162" r="19" fill="#ec407a" opacity="0.18"/>
+            <rect x="300" y="98" width="230" height="52" rx="8" fill="#e8f5e9"/>
+            <text x="415" y="128" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#2e7d32">Найближчий запис</text>
+            <text x="415" y="143" text-anchor="middle" font-family="sans-serif" font-size="8"  fill="#388e3c">Сьогодні 15:30 · Кардіолог</text>
+            <rect x="300" y="160" width="230" height="52" rx="8" fill="#fce4ec"/>
+            <text x="415" y="192" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#c2185b">Аналізи готові</text>
+            <rect x="75" y="228" width="455" height="3" rx="2" fill="#eeeeee"/>
+            <rect x="75" y="242" width="290" height="8" rx="4" fill="#eeeeee"/>
+            <rect x="75" y="258" width="210" height="8" rx="4" fill="#eeeeee"/>
+          </svg>
+        </div>
+        <div class="work-card__info">
+          <span class="work-card__cat">UI/UX</span>
+          <h3 class="work-card__title">MedApp — мобільний додаток</h3>
+          <p class="work-card__desc">UX-дослідження та UI-дизайн застосунку для запису до лікарів. 24 екрани, прототип.</p>
+          <button class="work-card__btn" onclick="openModal(1)">Детальніше →</button>
+        </div>
+      </article>
+
+      <!-- 2: illustration -->
+      <article class="work-card" data-tilt data-category="illustration" data-index="2">
+        <div class="work-card__img">
+          <svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="380" fill="#1e3a2f"/>
+            <ellipse cx="300" cy="340" rx="210" ry="55" fill="#152a21" opacity="0.6"/>
+            <rect x="268" y="190" width="18" height="148" fill="#2d5a3d"/>
+            <ellipse cx="277" cy="170" rx="52" ry="76" fill="#3d7a52"/>
+            <ellipse cx="277" cy="146" rx="38" ry="56" fill="#4a9463"/>
+            <ellipse cx="277" cy="126" rx="26" ry="42" fill="#5aad74"/>
+            <rect x="308" y="218" width="13" height="120" fill="#2d5a3d"/>
+            <ellipse cx="314" cy="202" rx="36" ry="52" fill="#3d7a52"/>
+            <ellipse cx="314" cy="184" rx="26" ry="38" fill="#4a9463"/>
+            <rect x="236" y="244" width="10" height="94" fill="#2d5a3d"/>
+            <ellipse cx="241" cy="232" rx="28" ry="40" fill="#3d7a52"/>
+            <ellipse cx="241" cy="216" rx="20" ry="30" fill="#4a9463"/>
+            <!-- second big tree right -->
+            <rect x="390" y="210" width="14" height="128" fill="#2d5a3d"/>
+            <ellipse cx="397" cy="192" rx="44" ry="64" fill="#3d7a52"/>
+            <ellipse cx="397" cy="170" rx="32" ry="48" fill="#4a9463"/>
+            <ellipse cx="397" cy="150" rx="22" ry="35" fill="#5aad74"/>
+            <!-- moon -->
+            <circle cx="100" cy="72" r="42" fill="#f4d03f" opacity="0.13"/>
+            <circle cx="100" cy="72" r="30" fill="#f4d03f" opacity="0.18"/>
+            <circle cx="100" cy="72" r="18" fill="#f4d03f" opacity="0.28"/>
+            <!-- stars -->
+            <circle cx="480" cy="50"  r="2.5" fill="white" opacity="0.7"/>
+            <circle cx="520" cy="30"  r="1.8" fill="white" opacity="0.5"/>
+            <circle cx="450" cy="38"  r="2"   fill="white" opacity="0.55"/>
+            <circle cx="555" cy="65"  r="1.5" fill="white" opacity="0.4"/>
+            <circle cx="540" cy="95"  r="2"   fill="white" opacity="0.35"/>
+            <circle cx="160" cy="45"  r="1.5" fill="white" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="work-card__info">
+          <span class="work-card__cat">Ілюстрація</span>
+          <h3 class="work-card__title">«Ліс у місяці» — серія</h3>
+          <p class="work-card__desc">Авторська серія з 12 цифрових ілюстрацій для видавничого проєкту у єдиному стилі.</p>
+          <button class="work-card__btn" onclick="openModal(2)">Детальніше →</button>
+        </div>
+      </article>
+
+      <!-- 3: branding -->
+      <article class="work-card" data-tilt data-category="branding" data-index="3">
+        <div class="work-card__img">
+          <svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="380" fill="#fff8f0"/>
+            <rect x="70"  y="55"  width="175" height="250" rx="4" fill="#f5e6d3" stroke="#e8cba8" stroke-width="1"/>
+            <rect x="70"  y="55"  width="175" height="78" fill="#d4954a"/>
+            <text x="157" y="101" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="white" font-weight="300">ARCO</text>
+            <text x="157" y="120" text-anchor="middle" font-family="sans-serif" font-size="8" fill="white" opacity="0.75" letter-spacing="3">CERAMICS</text>
+            <rect x="95"  y="158" width="125" height="1.5" fill="#d4954a" opacity="0.3"/>
+            <text x="157" y="188" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#8b6914">Handmade Collection</text>
+            <text x="157" y="210" text-anchor="middle" font-family="monospace" font-size="8" fill="#b8893a" opacity="0.8">Одеса · 2026</text>
+            <rect x="270" y="70"  width="240" height="235" rx="4" fill="#d4954a"/>
+            <text x="390" y="168" text-anchor="middle" font-family="Georgia,serif" font-size="52" fill="white" opacity="0.1">A</text>
+            <text x="390" y="200" text-anchor="middle" font-family="Georgia,serif" font-size="24" fill="white" font-weight="300">ARCO</text>
+            <text x="390" y="222" text-anchor="middle" font-family="sans-serif" font-size="8" fill="white" opacity="0.65" letter-spacing="4">CERAMICS</text>
+            <line x1="310" y1="238" x2="470" y2="238" stroke="white" stroke-width="0.5" opacity="0.3"/>
+            <text x="390" y="256" text-anchor="middle" font-family="sans-serif" font-size="8" fill="white" opacity="0.5">handmade · since 2022</text>
+          </svg>
+        </div>
+        <div class="work-card__info">
+          <span class="work-card__cat">Брендинг · Поліграфія</span>
+          <h3 class="work-card__title">ARCO Ceramics — упаковка</h3>
+          <p class="work-card__desc">Айдентика та дизайн упаковки для студії кераміки. Теплий стиль, крафтові матеріали.</p>
+          <button class="work-card__btn" onclick="openModal(3)">Детальніше →</button>
+        </div>
+      </article>
+
+      <!-- 4: print -->
+      <article class="work-card" data-tilt data-category="print" data-index="4">
+        <div class="work-card__img">
+          <svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="380" fill="#111"/>
+            <rect x="70"  y="30"  width="155" height="218" rx="2" fill="#1e1e1e" stroke="#2a2a2a" stroke-width="1"/>
+            <rect x="70"  y="30"  width="155" height="96" fill="#c9a96e"/>
+            <text x="147" y="82" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#1a1a1a" font-weight="300" letter-spacing="1">ODESA</text>
+            <text x="147" y="101" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#1a1a1a" opacity="0.7" letter-spacing="4">JAZZ FEST</text>
+            <text x="147" y="158" text-anchor="middle" font-family="monospace" font-size="9" fill="#c9a96e" opacity="0.65">25—28 СЕРПНЯ</text>
+            <text x="147" y="177" text-anchor="middle" font-family="monospace" font-size="9" fill="#555">2026</text>
+            <line x1="90" y1="198" x2="205" y2="198" stroke="#2a2a2a" stroke-width="0.5"/>
+            <text x="147" y="220" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#444">Odesa Philharmonic</text>
+            <!-- ticket -->
+            <rect x="242" y="55" width="115" height="165" rx="2" fill="#1e1e1e" stroke="#2a2a2a" stroke-width="1"/>
+            <rect x="242" y="55" width="115" height="78" fill="#222"/>
+            <circle cx="299" cy="94"  r="26" fill="none" stroke="#c9a96e" stroke-width="0.8" opacity="0.7"/>
+            <circle cx="299" cy="94"  r="5" fill="#c9a96e" opacity="0.8"/>
+            <text x="299" y="152" text-anchor="middle" font-family="monospace" font-size="7" fill="#c9a96e" letter-spacing="2">PROGRAM</text>
+            <text x="299" y="192" text-anchor="middle" font-family="monospace" font-size="7" fill="#444">25.08.2026</text>
+            <!-- big poster -->
+            <rect x="375" y="25" width="155" height="245" rx="2" fill="#c9a96e"/>
+            <text x="452" y="118" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#1a1a1a" font-weight="300">ODESA</text>
+            <text x="452" y="140" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#1a1a1a">JAZZ</text>
+            <text x="452" y="162" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#1a1a1a">FEST</text>
+            <circle cx="452" cy="218" r="22" fill="#1a1a1a" opacity="0.14"/>
+            <text x="452" y="285" text-anchor="middle" font-family="monospace" font-size="8" fill="#1a1a1a" opacity="0.5">2026</text>
+          </svg>
+        </div>
+        <div class="work-card__info">
+          <span class="work-card__cat">Поліграфія</span>
+          <h3 class="work-card__title">Odesa Jazz Fest — афіша</h3>
+          <p class="work-card__desc">Поліграфічні матеріали для музичного фестивалю: афіша, програмка, квитки, мерч.</p>
+          <button class="work-card__btn" onclick="openModal(4)">Детальніше →</button>
+        </div>
+      </article>
+
+      <!-- 5: ui -->
+      <article class="work-card" data-tilt data-category="ui" data-index="5">
+        <div class="work-card__img">
+          <svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="380" fill="#0d0d0d"/>
+            <rect x="45" y="25" width="510" height="310" rx="16" fill="#161616"/>
+            <rect x="45" y="25" width="510" height="50" rx="16" fill="#1e1e1e"/>
+            <rect x="45" y="63" width="510" height="12" fill="#1e1e1e"/>
+            <circle cx="80"  cy="50" r="7" fill="#ff6b6b" opacity="0.7"/>
+            <circle cx="103" cy="50" r="7" fill="#ffd93d" opacity="0.7"/>
+            <circle cx="126" cy="50" r="7" fill="#6bcb77" opacity="0.7"/>
+            <text x="300" y="55" text-anchor="middle" font-family="monospace" font-size="9" fill="#555">portfolio-2026.figma.com</text>
+            <text x="115" y="118" font-family="monospace" font-size="28" fill="#c9a96e" opacity="0.9" font-weight="300">Design</text>
+            <text x="115" y="150" font-family="monospace" font-size="28" fill="white" opacity="0.12">Portfolio</text>
+            <rect x="75"  y="172" width="82" height="24" rx="12" fill="#c9a96e"/>
+            <text x="116" y="188" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#0d0d0d">Переглянути</text>
+            <rect x="168" y="172" width="82" height="24" rx="12" fill="none" stroke="#2a2a2a" stroke-width="1"/>
+            <text x="209" y="188" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555">Контакт</text>
+            <!-- card -->
+            <rect x="320" y="82"  width="215" height="230" rx="12" fill="#1e1e1e" stroke="#252525" stroke-width="1"/>
+            <rect x="338" y="98"  width="179" height="108" rx="6" fill="#c9a96e" opacity="0.18"/>
+            <text x="427" y="232" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#666">LUNA COFFEE · Брендинг</text>
+            <text x="427" y="250" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#bbb">Айдентика бренду</text>
+            <text x="427" y="268" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#444">2026</text>
+          </svg>
+        </div>
+        <div class="work-card__info">
+          <span class="work-card__cat">UI/UX · Веб</span>
+          <h3 class="work-card__title">Portfolio Website — концепт</h3>
+          <p class="work-card__desc">Веб-дизайн персонального портфоліо. Dark-тема, мікроанімації, адаптивна верстка.</p>
+          <button class="work-card__btn" onclick="openModal(5)">Детальніше →</button>
+        </div>
+      </article>
+
+      <!-- 6: branding -->
+      <article class="work-card" data-tilt data-category="branding" data-index="6">
+        <div class="work-card__img">
+          <svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="380" fill="#0b1e14"/>
+            <rect x="60"  y="40"  width="200" height="280" rx="4" fill="#0f2a1a" stroke="#1a4a28" stroke-width="1"/>
+            <rect x="60"  y="40"  width="200" height="100" fill="#1a6b3a"/>
+            <text x="160" y="92"  text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="white" font-weight="300" letter-spacing="2">VERA</text>
+            <text x="160" y="112" text-anchor="middle" font-family="sans-serif" font-size="7" fill="white" opacity="0.7" letter-spacing="5">ORGANIC SPA</text>
+            <!-- leaf icon -->
+            <path d="M148 65 Q160 50 172 65 Q160 72 148 65Z" fill="white" opacity="0.35"/>
+            <text x="160" y="178" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#4caf72">Натуральна косметика</text>
+            <text x="160" y="198" text-anchor="middle" font-family="monospace" font-size="8" fill="#2e7d4a" opacity="0.8">Одеса · 2026</text>
+            <rect x="280" y="55" width="255" height="255" rx="4" fill="#1a6b3a"/>
+            <path d="M360 155 Q407 110 455 155 Q407 182 360 155Z" fill="white" opacity="0.12"/>
+            <path d="M370 145 Q407 105 444 145 Q407 168 370 145Z" fill="white" opacity="0.15"/>
+            <text x="407" y="230" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="white" font-weight="300">VERA</text>
+            <text x="407" y="252" text-anchor="middle" font-family="sans-serif" font-size="7" fill="white" opacity="0.6" letter-spacing="4">ORGANIC SPA</text>
+          </svg>
+        </div>
+        <div class="work-card__info">
+          <span class="work-card__cat">Брендинг</span>
+          <h3 class="work-card__title">VERA Organic Spa — айдентика</h3>
+          <p class="work-card__desc">Брендинг для SPA-студії органічної косметики: логотип, палітра, упаковка продукції.</p>
+          <button class="work-card__btn" onclick="openModal(6)">Детальніше →</button>
+        </div>
+      </article>
+
+      <!-- 7: illustration -->
+      <article class="work-card" data-tilt data-category="illustration" data-index="7">
+        <div class="work-card__img">
+          <svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="380" fill="#1a0a2e"/>
+            <!-- city silhouette -->
+            <rect x="0"   y="270" width="600" height="110" fill="#0d0520"/>
+            <rect x="30"  y="220" width="50"  height="160" fill="#0d0520"/>
+            <rect x="50"  y="200" width="12"  height="180" fill="#0d0520"/>
+            <rect x="110" y="240" width="80"  height="140" fill="#0d0520"/>
+            <rect x="135" y="225" width="28"  height="155" fill="#0d0520"/>
+            <rect x="240" y="215" width="60"  height="165" fill="#0d0520"/>
+            <rect x="260" y="200" width="18"  height="180" fill="#0d0520"/>
+            <rect x="350" y="235" width="70"  height="145" fill="#0d0520"/>
+            <rect x="370" y="218" width="30"  height="162" fill="#0d0520"/>
+            <rect x="460" y="225" width="55"  height="155" fill="#0d0520"/>
+            <rect x="540" y="245" width="60"  height="135" fill="#0d0520"/>
+            <!-- windows -->
+            <rect x="56"  y="215" width="5" height="6" fill="#f4d03f" opacity="0.6"/>
+            <rect x="66"  y="225" width="5" height="6" fill="#f4d03f" opacity="0.4"/>
+            <rect x="122" y="248" width="5" height="6" fill="#f4d03f" opacity="0.55"/>
+            <rect x="148" y="238" width="5" height="6" fill="#f4d03f" opacity="0.45"/>
+            <rect x="252" y="222" width="5" height="6" fill="#f4d03f" opacity="0.6"/>
+            <rect x="268" y="212" width="5" height="6" fill="#f4d03f" opacity="0.5"/>
+            <rect x="365" y="240" width="5" height="6" fill="#f4d03f" opacity="0.4"/>
+            <rect x="382" y="226" width="5" height="6" fill="#f4d03f" opacity="0.65"/>
+            <rect x="468" y="236" width="5" height="6" fill="#f4d03f" opacity="0.5"/>
+            <!-- moon + glow -->
+            <circle cx="480" cy="90" r="60" fill="#4a1a7a" opacity="0.25"/>
+            <circle cx="480" cy="90" r="42" fill="#6a2a9a" opacity="0.2"/>
+            <circle cx="480" cy="90" r="28" fill="#e8d4f0" opacity="0.5"/>
+            <circle cx="480" cy="90" r="22" fill="#f0e8fa" opacity="0.7"/>
+            <!-- stars -->
+            <circle cx="80"  cy="60"  r="1.5" fill="white" opacity="0.6"/>
+            <circle cx="150" cy="40"  r="2"   fill="white" opacity="0.5"/>
+            <circle cx="210" cy="80"  r="1.2" fill="white" opacity="0.55"/>
+            <circle cx="320" cy="50"  r="1.8" fill="white" opacity="0.45"/>
+            <circle cx="380" cy="30"  r="1.3" fill="white" opacity="0.6"/>
+            <circle cx="120" cy="100" r="1"   fill="white" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="work-card__info">
+          <span class="work-card__cat">Ілюстрація</span>
+          <h3 class="work-card__title">«Нічне місто» — серія постерів</h3>
+          <p class="work-card__desc">Серія з 6 ілюстративних постерів у ноктюрновому стилі для міського простору.</p>
+          <button class="work-card__btn" onclick="openModal(7)">Детальніше →</button>
+        </div>
+      </article>
+
+      <!-- 8: print -->
+      <article class="work-card" data-tilt data-category="print" data-index="8">
+        <div class="work-card__img">
+          <svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="380" fill="#f4f0e8"/>
+            <!-- magazine spread -->
+            <rect x="30"  y="25"  width="255" height="320" rx="3" fill="white" stroke="#e0d8cc" stroke-width="1"/>
+            <rect x="295" y="25"  width="270" height="320" rx="3" fill="white" stroke="#e0d8cc" stroke-width="1"/>
+            <!-- left page -->
+            <rect x="30"  y="25" width="255" height="145" fill="#2c2c2c"/>
+            <text x="157" y="90"  text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#c9a96e" font-weight="300">ГРАФІКА</text>
+            <text x="157" y="114" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="white" opacity="0.6">та простір</text>
+            <text x="157" y="135" text-anchor="middle" font-family="monospace" font-size="7" fill="#c9a96e" opacity="0.55" letter-spacing="3">ВИПУСК 12 · 2026</text>
+            <rect x="50"  y="188" width="200" height="2" fill="#c9a96e" opacity="0.3"/>
+            <rect x="50"  y="205" width="215" height="7" rx="3" fill="#eee"/>
+            <rect x="50"  y="218" width="185" height="7" rx="3" fill="#eee"/>
+            <rect x="50"  y="231" width="200" height="7" rx="3" fill="#eee"/>
+            <rect x="50"  y="250" width="140" height="7" rx="3" fill="#eee"/>
+            <!-- right page -->
+            <text x="430" y="70"  text-anchor="middle" font-family="Georgia,serif" font-size="42" fill="#2c2c2c" opacity="0.07">12</text>
+            <rect x="315" y="55"  width="235" height="130" rx="4" fill="#f8f4ee"/>
+            <rect x="315" y="55"  width="80"  height="130" fill="#c9a96e" opacity="0.2"/>
+            <text x="430" y="160" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#5a4a30">Дизайн у деталях</text>
+            <rect x="315" y="205" width="235" height="1"   fill="#e0d8cc"/>
+            <rect x="315" y="215" width="150" height="7"   rx="3" fill="#eee"/>
+            <rect x="315" y="228" width="200" height="7"   rx="3" fill="#eee"/>
+            <rect x="315" y="241" width="170" height="7"   rx="3" fill="#eee"/>
+            <rect x="315" y="260" width="100" height="22"  rx="11" fill="#2c2c2c"/>
+            <text x="365" y="275" text-anchor="middle" font-family="sans-serif" font-size="8" fill="white">Читати далі</text>
+          </svg>
+        </div>
+        <div class="work-card__info">
+          <span class="work-card__cat">Поліграфія</span>
+          <h3 class="work-card__title">«Графіка та простір» — журнал</h3>
+          <p class="work-card__desc">Дизайн 12-го випуску дизайн-журналу: макет, типографіка, верстка 64 сторінок.</p>
+          <button class="work-card__btn" onclick="openModal(8)">Детальніше →</button>
+        </div>
+      </article>
+
+      <!-- 9: ui -->
+      <article class="work-card" data-tilt data-category="ui" data-index="9">
+        <div class="work-card__img">
+          <svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="380" fill="#0a0a14"/>
+            <!-- phone frame -->
+            <rect x="180" y="20"  width="240" height="340" rx="28" fill="#1a1a2e" stroke="#2a2a44" stroke-width="1.5"/>
+            <rect x="190" y="50"  width="220" height="280" fill="#0f0f20"/>
+            <!-- notch -->
+            <rect x="262" y="28"  width="76"  height="14" rx="7" fill="#0a0a14"/>
+            <!-- home indicator -->
+            <rect x="268" y="348" width="64"  height="4" rx="2" fill="#2a2a44"/>
+            <!-- app content -->
+            <rect x="190" y="50"  width="220" height="55" fill="#1a1a2e"/>
+            <circle cx="218" cy="77"  r="14" fill="#c9a96e" opacity="0.25"/>
+            <text x="290" y="73" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#ddd">Привіт, Богдан 👋</text>
+            <text x="290" y="90" text-anchor="middle" font-family="sans-serif" font-size="8"  fill="#666">Сьогодні, 24 травня 2026</text>
+            <!-- cards -->
+            <rect x="200" y="115" width="200" height="70" rx="10" fill="#c9a96e" opacity="0.18"/>
+            <rect x="200" y="115" width="200" height="70" rx="10" fill="none" stroke="#c9a96e" stroke-width="0.5" opacity="0.3"/>
+            <text x="300" y="148" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#c9a96e">Активні проєкти</text>
+            <text x="300" y="168" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#ddd">7</text>
+            <!-- nav -->
+            <rect x="190" y="290" width="220" height="40" fill="#141428"/>
+            <circle cx="230" cy="310" r="8" fill="#c9a96e" opacity="0.8"/>
+            <circle cx="270" cy="310" r="8" fill="#333" opacity="0.6"/>
+            <circle cx="310" cy="310" r="8" fill="#333" opacity="0.6"/>
+            <circle cx="350" cy="310" r="8" fill="#333" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="work-card__info">
+          <span class="work-card__cat">UI/UX · Mobile</span>
+          <h3 class="work-card__title">FreelanceFlow — менеджер задач</h3>
+          <p class="work-card__desc">Мобільний додаток для фрилансерів: трекінг проєктів, інвойси, таймер. iOS/Android.</p>
+          <button class="work-card__btn" onclick="openModal(9)">Детальніше →</button>
+        </div>
+      </article>
+
+    </div><!-- /works__grid -->
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="services section" id="services">
+  <div class="container">
+    <div class="section-label reveal">— Послуги</div>
+    <h2 class="section-title reveal" data-split>Що я роблю</h2>
+    <div class="services__accordion" id="servicesAccordion">
+
+      <div class="svc-row reveal" data-svc="0">
+        <div class="svc-row__head">
+          <span class="svc-row__num">01</span>
+          <h3 class="svc-row__title">Брендинг та айдентика</h3>
+          <span class="svc-row__price">від 8 000 грн</span>
+          <span class="svc-row__arrow">↓</span>
+        </div>
+        <div class="svc-row__body">
+          <p class="svc-row__desc">Розробка логотипів, фірмового стилю та гайдлайнів. Від нейму до повного брендбуку — створюю цілісний образ бренду що працює на всіх носіях.</p>
+          <ul class="svc-row__list"><li>Логотип та фірмовий знак</li><li>Фірмовий стиль та палітра</li><li>Брендбук та гайдлайн</li><li>Дизайн упаковки</li><li>Шаблони для соцмереж</li></ul>
+        </div>
+      </div>
+
+      <div class="svc-row reveal" data-svc="1">
+        <div class="svc-row__head">
+          <span class="svc-row__num">02</span>
+          <h3 class="svc-row__title">UI/UX дизайн</h3>
+          <span class="svc-row__price">від 12 000 грн</span>
+          <span class="svc-row__arrow">↓</span>
+        </div>
+        <div class="svc-row__body">
+          <p class="svc-row__desc">Проєктування інтерфейсів мобільних додатків та вебсайтів. Повний цикл: від дослідження до інтерактивного прототипу готового до розробки.</p>
+          <ul class="svc-row__list"><li>UX-дослідження та аудит</li><li>Wireframes та прототипи</li><li>Hi-Fi UI-дизайн</li><li>Design System та UI-kit</li><li>Підготовка для розробників</li></ul>
+        </div>
+      </div>
+
+      <div class="svc-row reveal" data-svc="2">
+        <div class="svc-row__head">
+          <span class="svc-row__num">03</span>
+          <h3 class="svc-row__title">Ілюстрація</h3>
+          <span class="svc-row__price">від 2 500 грн</span>
+          <span class="svc-row__arrow">↓</span>
+        </div>
+        <div class="svc-row__body">
+          <p class="svc-row__desc">Авторські цифрові ілюстрації для видань, брендів та особистих проєктів. Серійні роботи, персонажі, редакційна та концептуальна ілюстрація.</p>
+          <ul class="svc-row__list"><li>Редакційна ілюстрація</li><li>Персонажі та маскоти</li><li>Обкладинки книг</li><li>Серійні роботи</li><li>NFT-арт та постери</li></ul>
+        </div>
+      </div>
+
+      <div class="svc-row reveal" data-svc="3">
+        <div class="svc-row__head">
+          <span class="svc-row__num">04</span>
+          <h3 class="svc-row__title">Поліграфія</h3>
+          <span class="svc-row__price">від 1 500 грн</span>
+          <span class="svc-row__arrow">↓</span>
+        </div>
+        <div class="svc-row__body">
+          <p class="svc-row__desc">Дизайн друкованих матеріалів із повною підготовкою до друку. Від візиток до каталогів — знаю всі технічні нюанси поліграфії.</p>
+          <ul class="svc-row__list"><li>Афіші та банери</li><li>Буклети та брошури</li><li>Каталоги та журнали</li><li>Візитки та бланки</li><li>Підготовка до друку</li></ul>
+        </div>
+      </div>
+
+      <div class="svc-row reveal" data-svc="4">
+        <div class="svc-row__head">
+          <span class="svc-row__num">05</span>
+          <h3 class="svc-row__title">Веб-дизайн</h3>
+          <span class="svc-row__price">від 10 000 грн</span>
+          <span class="svc-row__arrow">↓</span>
+        </div>
+        <div class="svc-row__body">
+          <p class="svc-row__desc">Дизайн лендінгів, корпоративних сайтів та інтернет-магазинів. Адаптивна верстка, анімації, сучасні тренди веб-дизайну 2026 року.</p>
+          <ul class="svc-row__list"><li>Лендінги та односторінники</li><li>Корпоративні сайти</li><li>Інтернет-магазини</li><li>Адаптивна верстка HTML/CSS</li><li>Анімації та мікроінтеракції</li></ul>
+        </div>
+      </div>
+
+      <div class="svc-row reveal" data-svc="5">
+        <div class="svc-row__head">
+          <span class="svc-row__num">06</span>
+          <h3 class="svc-row__title">Motion & Social Media</h3>
+          <span class="svc-row__price">від 3 000 грн</span>
+          <span class="svc-row__arrow">↓</span>
+        </div>
+        <div class="svc-row__body">
+          <p class="svc-row__desc">Анімована графіка для соцмереж, рекламних банерів та презентацій. Stories, Reels-обкладинки, анімовані логотипи та motion-заставки.</p>
+          <ul class="svc-row__list"><li>Анімовані банери</li><li>Stories та Reels-шаблони</li><li>Motion-логотип</li><li>Presentation design</li><li>GIF та Lottie-анімація</li></ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS ═══ -->
+<section class="process section" id="process">
+  <div class="container">
+    <div class="section-label reveal">— Як я працюю</div>
+    <h2 class="section-title reveal" data-split>Процес роботи</h2>
+    <div class="process__track">
+      <div class="process__line"><div class="process__line-fill" id="processLineFill"></div></div>
+      <div class="process__steps">
+
+        <div class="process__step reveal" data-step="0">
+          <div class="process__step-dot"><span>01</span></div>
+          <div class="process__step-content">
+            <div class="process__step-icon">◎</div>
+            <h3 class="process__step-title">Брифінг</h3>
+            <p class="process__step-desc">Детальний розбір задачі: цільова аудиторія, конкуренти, цілі бізнесу, побажання щодо стилю та терміни.</p>
+            <span class="process__step-time mono">1–2 дні</span>
+          </div>
+        </div>
+
+        <div class="process__step reveal" data-step="1">
+          <div class="process__step-dot"><span>02</span></div>
+          <div class="process__step-content">
+            <div class="process__step-icon">◈</div>
+            <h3 class="process__step-title">Дослідження</h3>
+            <p class="process__step-desc">Аналіз ринку, конкурентів та трендів. Формування концепції та мудборду — візуальної мови майбутнього проєкту.</p>
+            <span class="process__step-time mono">2–3 дні</span>
+          </div>
+        </div>
+
+        <div class="process__step reveal" data-step="2">
+          <div class="process__step-dot"><span>03</span></div>
+          <div class="process__step-content">
+            <div class="process__step-icon">◇</div>
+            <h3 class="process__step-title">Концепція</h3>
+            <p class="process__step-desc">Розробка 2–3 концепцій дизайну. Презентація з поясненням ідей, вибір напрямку та затвердження клієнтом.</p>
+            <span class="process__step-time mono">3–5 днів</span>
+          </div>
+        </div>
+
+        <div class="process__step reveal" data-step="3">
+          <div class="process__step-dot"><span>04</span></div>
+          <div class="process__step-content">
+            <div class="process__step-icon">◆</div>
+            <h3 class="process__step-title">Дизайн</h3>
+            <p class="process__step-desc">Детальна розробка обраної концепції. Два раунди правок включені. Результат — фінальні макети готові до впровадження.</p>
+            <span class="process__step-time mono">5–10 днів</span>
+          </div>
+        </div>
+
+        <div class="process__step reveal" data-step="4">
+          <div class="process__step-dot"><span>05</span></div>
+          <div class="process__step-content">
+            <div class="process__step-icon">✦</div>
+            <h3 class="process__step-title">Здача</h3>
+            <p class="process__step-desc">Передача всіх вихідних файлів у потрібних форматах (AI, PDF, PNG, SVG). Інструкції з використання. Підтримка після здачі.</p>
+            <span class="process__step-time mono">1 день</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="testimonials section">
+  <div class="container">
+    <div class="section-label reveal">— Відгуки</div>
+    <h2 class="section-title reveal" data-split>Що кажуть клієнти</h2>
+    <div class="testimonials__grid">
+      <div class="testimonial reveal">
+        <div class="testimonial__stars">★★★★★</div>
+        <p class="testimonial__text">«Богдан повністю переосмислив наш бренд. Логотип, упаковка, соцмережі — все стало цілісним і впізнаваним. Продажі зросли на 30%.»</p>
+        <div class="testimonial__author">
+          <div class="testimonial__avatar">АК</div>
+          <div><div class="testimonial__name">Андрій Ковтун</div><div class="testimonial__role">Власник ARCO Ceramics</div></div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <div class="testimonial__stars">★★★★★</div>
+        <p class="testimonial__text">«Дуже уважний до деталей. Прислухався до нашого бачення і втілив його краще, ніж ми уявляли. Рекомендую всім!»</p>
+        <div class="testimonial__author">
+          <div class="testimonial__avatar">МС</div>
+          <div><div class="testimonial__name">Марія Серьогіна</div><div class="testimonial__role">Luna Coffee Roasters</div></div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <div class="testimonial__stars">★★★★★</div>
+        <p class="testimonial__text">«Макети для фестивалю були готові вчасно та з першого разу. Глядачі постійно питали, хто їх робив — це найкраща оцінка.»</p>
+        <div class="testimonial__author">
+          <div class="testimonial__avatar">ВП</div>
+          <div><div class="testimonial__name">Василь Прокопенко</div><div class="testimonial__role">Директор Odesa Jazz Fest</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="contact section" id="contact">
+  <div class="container">
+    <div class="contact__inner">
+      <div class="contact__left reveal">
+        <div class="section-label">— Контакт</div>
+        <h2 class="section-title">Маєте проєкт?<br /><em>Напишіть мені</em></h2>
+        <p class="contact__desc">Розкажіть про ваш проєкт — разом знайдемо найкраще рішення.</p>
+        <div class="contact__links">
+          <a href="mailto:bohdan@design.ua" class="contact__link">
+            <span class="contact__link-icon">✉</span>bohdan@design.ua
+          </a>
+          <a href="tel:+380501234567" class="contact__link">
+            <span class="contact__link-icon">☎</span>+38 050 123 45 67
+          </a>
+          <a href="#" class="contact__link">
+            <span class="contact__link-icon">⌘</span>@bohdan.design
+          </a>
+        </div>
+      </div>
+      <form class="contact__form reveal" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Ваше ім'я *</label>
+            <input type="text" id="name" name="name" placeholder="Олег Мельник" required />
+            <span class="form-error" id="nameError"></span>
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" placeholder="oleg@company.ua" required />
+            <span class="form-error" id="emailError"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="service">Послуга</label>
+          <select id="service" name="service">
+            <option value="">Оберіть послугу</option>
+            <option value="branding">Брендинг та айдентика</option>
+            <option value="ui">UI/UX дизайн</option>
+            <option value="illustration">Ілюстрація</option>
+            <option value="print">Поліграфія</option>
+            <option value="other">Інше</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Опис проєкту *</label>
+          <textarea id="message" name="message" rows="5" placeholder="Розкажіть про ваш проєкт, бюджет та терміни..." required></textarea>
+          <span class="form-error" id="messageError"></span>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">
+          <span id="submitText">Надіслати повідомлення</span>
+          <span id="submitSpinner" style="display:none;">Надсилаємо...</span>
+        </button>
+        <div class="form-success" id="formSuccess">✓ Дякую! Відповім протягом 24 годин.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="faq section" id="faq">
+  <div class="container">
+    <div class="faq__inner">
+      <div class="faq__left">
+        <div class="section-label reveal">— FAQ</div>
+        <h2 class="section-title reveal" data-split>Часті<br/><em>питання</em></h2>
+        <p class="faq__hint reveal">Не знайшли відповідь?<br/>
+          <a href="#contact" class="faq__link">Напишіть мені →</a>
+        </p>
+      </div>
+      <div class="faq__list reveal" id="faqList">
+
+        <div class="faq-item">
+          <button class="faq-item__q">
+            Скільки коштує розробка логотипу?
+            <span class="faq-item__ico">+</span>
+          </button>
+          <div class="faq-item__a">
+            <p>Вартість залежить від складності: простий логотип — від 3 000 грн, повна айдентика з брендбуком — від 8 000 грн. Точну ціну називаю після брифінгу, коли розумію обсяг задачі. Завжди включаю 2 концепції на вибір та 2 раунди правок.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__q">
+            Які файли отримаю після завершення роботи?
+            <span class="faq-item__ico">+</span>
+          </button>
+          <div class="faq-item__a">
+            <p>Всі вихідні файли у форматах AI/EPS (масштабований вектор), PDF (для друку), SVG (для веб), PNG з прозорим фоном у різних розмірах. Для поліграфії — файли в CMYK з вильотами. Для UI — Figma-файл з усіма компонентами.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__q">
+            Скільки часу займає виконання проєкту?
+            <span class="faq-item__ico">+</span>
+          </button>
+          <div class="faq-item__a">
+            <p>Логотип — 5–7 днів. Повна айдентика — 2–3 тижні. UI/UX для мобільного застосунку — 3–5 тижнів залежно від кількості екранів. Можливе термінове виконання з доплатою 30%. Терміни фіксуються у договорі.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__q">
+            Чи можна внести правки після здачі?
+            <span class="faq-item__ico">+</span>
+          </button>
+          <div class="faq-item__a">
+            <p>У вартість включено 2 раунди правок. Кожен наступний — за додаткову оплату (20% від вартості проєкту). Серйозні зміни концепції після затвердження оплачуються окремо. Це захищає обох — вас від необмежених затрат, мене від нескінченних ітерацій.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__q">
+            Як відбувається оплата?
+            <span class="faq-item__ico">+</span>
+          </button>
+          <div class="faq-item__a">
+            <p>50% передоплата перед стартом роботи, 50% після затвердження фінального результату і до передачі вихідних файлів. Приймаю оплату на картку Monobank/PrivatBank або через PayPal для міжнародних клієнтів.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__q">
+            Працюєте з клієнтами з інших міст та країн?
+            <span class="faq-item__ico">+</span>
+          </button>
+          <div class="faq-item__a">
+            <p>Так, повністю. Вся комунікація — онлайн через Telegram, Zoom або Email. Проєкти виконую для клієнтів з Одеси, Києва, Польщі, Німеччини та інших країн. Часовий пояс не перешкода — завжди відповідаю протягом доби.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="footer__name">Богдан Ковальчук</span>
+        <span class="footer__title">Графічний дизайнер</span>
+      </div>
+      <div class="footer__copy">© 2026 Богдан Ковальчук. Всі права захищені.</div>
+      <div class="footer__links"><a href="#home">↑ Нагору</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ MODAL ═══ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <button class="modal__close" id="modalClose">✕</button>
+    <div class="modal__content" id="modalContent"></div>
+  </div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" id="scrollProgress"></div>
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Нагору">↑</button>
+
+<script src="main.js"></script>
+</body>
+</html>
