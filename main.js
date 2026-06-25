@@ -491,35 +491,60 @@ if (mq) {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   19. CONTACT FORM
+   19. CONTACT FORM (DEMO MODE — всегда успех)
    ═══════════════════════════════════════════════════════════ */
 const form = document.getElementById('contactForm');
 if (form) {
   ['name','email','message'].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.addEventListener('input', () => { el.classList.remove('error'); const er = document.getElementById(id+'Error'); if(er) er.textContent=''; });
+    if (el) el.addEventListener('input', () => { 
+      el.classList.remove('error'); 
+      const er = document.getElementById(id+'Error'); 
+      if(er) er.textContent=''; 
+    });
   });
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
+
     const name = document.getElementById('name').value.trim();
     const email = document.getElementById('email').value.trim();
-    const msg   = document.getElementById('message').value.trim();
-    let ok = true;
+    const msg = document.getElementById('message').value.trim();
 
-    if (name.length < 2)  { showErr('name','nameError','Введіть ім\'я (мін. 2 символи)');     ok=false; }
+    let ok = true;
+    if (name.length < 2) { showErr('name','nameError','Введіть ім\'я (мін. 2 символи)'); ok=false; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr('email','emailError','Некоректний email'); ok=false; }
-    if (msg.length  < 20) { showErr('message','messageError','Опишіть детальніше (мін. 20 символів)'); ok=false; }
+    if (msg.length < 20) { showErr('message','messageError','Опишіть детальніше (мін. 20 символів)'); ok=false; }
     if (!ok) return;
 
     const btn = form.querySelector('[type=submit]');
-    document.getElementById('submitText').style.display = 'none';
-    document.getElementById('submitSpinner').style.display = 'inline';
+    const submitText = document.getElementById('submitText');
+    const submitSpinner = document.getElementById('submitSpinner');
+    const successMsg = document.getElementById('formSuccess');
+
+    submitText.style.display = 'none';
+    submitSpinner.style.display = 'inline';
     btn.disabled = true;
 
+    // === DEMO MODE: форма всегда успешно отправляется ===
+    // Работает даже без интернета и без бэкенда
+    setTimeout(() => {
+      submitText.style.display = 'inline';
+      submitSpinner.style.display = 'none';
+      btn.style.display = 'none';
+      successMsg.classList.add('show');
+      form.reset();
+
+      setTimeout(() => {
+        successMsg.classList.remove('show');
+        btn.style.display = '';
+        btn.disabled = false;
+      }, 6500);
+    }, 850);
+
+    /* 
+    // === РЕАЛЬНАЯ ОТПРАВКА (раскомментируй, когда будет Formspree / свой бэк) ===
     try {
-      // Реальна відправка через Formspree.
-      // Замініть YOUR_FORM_ID в action форми (index.html) на свій ID із formspree.io
       const res = await fetch(form.action, {
         method: 'POST',
         body: new FormData(form),
@@ -527,19 +552,24 @@ if (form) {
       });
       if (!res.ok) throw new Error('Network error');
 
-      document.getElementById('submitText').style.display = 'inline';
-      document.getElementById('submitSpinner').style.display = 'none';
+      submitText.style.display = 'inline';
+      submitSpinner.style.display = 'none';
       btn.style.display = 'none';
-      const suc = document.getElementById('formSuccess');
-      suc.classList.add('show');
+      successMsg.classList.add('show');
       form.reset();
-      setTimeout(() => { suc.classList.remove('show'); btn.style.display=''; btn.disabled=false; }, 7000);
+
+      setTimeout(() => {
+        successMsg.classList.remove('show');
+        btn.style.display = '';
+        btn.disabled = false;
+      }, 6500);
     } catch (err) {
-      document.getElementById('submitText').style.display = 'inline';
-      document.getElementById('submitSpinner').style.display = 'none';
+      submitText.style.display = 'inline';
+      submitSpinner.style.display = 'none';
       btn.disabled = false;
       showErr('message', 'messageError', 'Помилка надсилання. Спробуйте ще раз або напишіть на email.');
     }
+    */
   });
 }
 
